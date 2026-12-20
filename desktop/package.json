@@ -1,0 +1,59 @@
+{
+  "name": "kd-continuous-authentication-desktop",
+  "version": "1.0.4",
+  "description": "KD Continuous Authentication desktop application",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.cjs && node --check status-preload.cjs && node --check dashboard-preload.cjs && node --check agent-status.js && node verify-package.cjs",
+    "dist": "npm run check && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "in.kdcontinuousauthentication.desktop",
+    "productName": "KD Continuous Authentication",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "status-preload.cjs",
+      "agent-status.html",
+      "agent-status.js",
+      "package.json",
+      "dashboard-preload.cjs"
+    ],
+    "extraResources": [
+      {
+        "from": "../agent/dist",
+        "to": "agent",
+        "filter": [
+          "KD-Continuous-Authentication.exe",
+          "KD-Agent-Engine.exe"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "KD-Continuous-Authentication-Setup-${version}.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "KD Continuous Authentication",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "allowElevation": false
+    }
+  }
+}

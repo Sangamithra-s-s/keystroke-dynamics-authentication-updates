@@ -1,0 +1,107 @@
+/* Phase 24 — interaction, readability and responsive UI refinements. */
+:root {
+  --focus-ring: 0 0 0 3px rgba(85, 210, 223, .24);
+  --surface-raised: #12263a;
+  --surface-hover: #17334a;
+}
+
+/* Clear, consistent interaction feedback */
+:where(a, button, input, textarea, select, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid #69dbe5;
+  outline-offset: 3px;
+  box-shadow: var(--focus-ring);
+}
+button:active:not(:disabled) { transform: translateY(0) scale(.985); }
+button:disabled { cursor: not-allowed; filter: saturate(.55); }
+button.primary { min-height: 42px; }
+button.ghost, button.mini { min-height: 38px; }
+
+/* More intentional page rhythm */
+.page { width: min(100%, 1600px); margin-inline: auto; }
+.page > h1, .admin-heading h1 { line-height: 1.12; }
+.admin-heading { gap: 16px; }
+.admin-heading > div:first-child p { max-width: 66ch; }
+.card, .kpi, .admin-user-list, .admin-empty { transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+.card:hover { border-color: #2b4b63; }
+.card h3 { line-height: 1.35; }
+.card .muted, .card .hint { line-height: 1.55; }
+
+/* KPI cards: clearer label/value separation */
+.kpi { isolation: isolate; }
+.kpi::after { content: ""; position: absolute; z-index: -1; width: 116px; height: 116px; right: -52px; top: -58px; border: 1px solid rgba(113, 190, 211, .10); border-radius: 50%; box-shadow: 0 0 0 16px rgba(113,190,211,.025), 0 0 0 32px rgba(113,190,211,.018); }
+.kpi-l { line-height: 1.4; }
+.kpi-v { font-variant-numeric: tabular-nums; }
+
+/* Forms and filter controls */
+input:not([type="checkbox"]):not([type="range"]), textarea, select { width: 100%; max-width: 100%; }
+input[type="checkbox"] { flex: 0 0 auto; }
+select { cursor: pointer; }
+label { display: flex; flex-direction: column; }
+label.inline { display: inline-flex; }
+.auth input { background: #091a2a; border-color: #29445a; }
+.auth input:focus { border-color: #69dbe5; box-shadow: var(--focus-ring); }
+.analytics-controls, .admin-user-filters { align-items: center; gap: 10px; }
+.analytics-controls select, .admin-user-filters select, .admin-user-filters input { min-width: 150px; }
+.search { width: min(100%, 300px); }
+
+/* Tables: keep dense data readable without squeezing mobile screens */
+.tablewrap { scrollbar-width: thin; scrollbar-color: #31546b #0a1b2b; }
+.tablewrap table { min-width: 620px; }
+th { z-index: 2; }
+td { line-height: 1.45; }
+tbody tr { transition: background-color .14s ease; }
+table.clickable tbody tr:focus-within { outline: 2px solid rgba(105,219,229,.55); outline-offset: -2px; }
+
+/* Risk and history visualisations */
+.risk-trend-chart { min-width: 0; }
+.risk-trend-column { border-radius: 7px 7px 2px 2px; transition: opacity .16s ease, filter .16s ease; }
+.risk-trend-column:hover { filter: brightness(1.2); }
+.risk-trend-legend { flex-wrap: wrap; row-gap: 8px; }
+.timeline { overflow: hidden; }
+.tbar { transition: opacity .14s ease; }
+.tbar:hover { opacity: .72; }
+
+/* User directory and session panels */
+.admin-user-list { min-width: 0; }
+.user-list-scroll { overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #31546b transparent; }
+.user-list-item { transition: background .14s ease, border-color .14s ease; }
+.user-list-item:focus-visible { outline-offset: -2px; }
+.user-profile-card { overflow: hidden; }
+.user-stat-grid > div { min-width: 0; }
+.session-list-item, .live-user-session { min-width: 0; }
+.live-session-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Alerts, notices and empty states */
+.alerts li { align-items: flex-start; line-height: 1.5; }
+.error, .ok, .warn-banner { line-height: 1.5; overflow-wrap: anywhere; }
+.admin-empty { text-align: center; }
+.empty-icon { margin-inline: auto; }
+
+/* Mobile: prevent horizontal page overflow and keep controls reachable */
+@media (max-width: 760px) {
+  .page { width: 100%; padding-inline: 14px; }
+  .admin-nav { max-width: 100%; scrollbar-width: thin; }
+  .admin-nav button { flex: 0 0 auto; }
+  .analytics-controls, .admin-user-filters { display: flex; flex-wrap: wrap; align-items: stretch; }
+  .analytics-controls > *, .admin-user-filters > * { flex: 1 1 145px; min-width: 0; }
+  .search { max-width: none; width: 100%; }
+  .tablewrap { max-width: 100%; }
+  .profile-head { align-items: flex-start; }
+  .profile-head h2 { overflow-wrap: anywhere; }
+}
+@media (max-width: 480px) {
+  .page { padding: 14px 11px 30px; gap: 13px; }
+  .card { padding: 15px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi { min-width: 0; }
+  .kpi-l { font-size: .7rem; }
+  .kpi-v { font-size: 1.45rem; }
+  .admin-nav { width: 100%; }
+  .admin-nav button { padding: 9px 11px; font-size: .82rem; }
+  .auth { border-radius: 17px; }
+  .modal { max-height: calc(100dvh - 28px); overflow-y: auto; }
+  .live-session-actions button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .card, .kpi, .user-list-item, .risk-trend-column, .tbar { transition: none !important; }
+}
